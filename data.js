@@ -4,6 +4,7 @@ const TRIP = {
   title: "Roadtrip Côte Ouest USA",
   subtitle: "6 → 22 mai 2027 · 17 jours",
   totalDays: 17,
+  returnFlight: "22 mai à 20h55 depuis Los Angeles",
   steps: [
     {
       id: 1,
@@ -14,7 +15,7 @@ const TRIP = {
       coords: [34.0089, -118.4965],
       driveHours: null,
       driveLabel: "Arrivée",
-      hotel: { checkin: "6 mai", checkout: "7 mai", nights: 1 }
+      hotel: { city: "Los Angeles", checkin: "6 mai", checkout: "7 mai", nights: 1 }
     },
     {
       id: 2,
@@ -25,7 +26,7 @@ const TRIP = {
       coords: [36.1699, -115.1398],
       driveHours: 4,
       driveLabel: "≈ 4h",
-      hotel: { checkin: "7 mai", checkout: "9 mai", nights: 2 }
+      hotel: { city: "Las Vegas", checkin: "7 mai", checkout: "9 mai", nights: 2 }
     },
     {
       id: 3,
@@ -36,7 +37,7 @@ const TRIP = {
       coords: [36.9980, -110.0980],
       driveHours: 6.5,
       driveLabel: "≈ 4h30 jusqu'à Page, puis ≈ 2h jusqu'à Monument Valley",
-      hotel: { checkin: "9 mai", checkout: "10 mai", nights: 1 },
+      hotel: { city: "Monument Valley", checkin: "9 mai", checkout: "10 mai", nights: 1 },
       waypoints: [
         {
           name: "Page, AZ",
@@ -54,7 +55,7 @@ const TRIP = {
       coords: [36.0544, -112.1401],
       driveHours: 2.5,
       driveLabel: "≈ 2h30",
-      hotel: { checkin: "10 mai", checkout: "12 mai", nights: 2 }
+      hotel: { city: "Grand Canyon", checkin: "10 mai", checkout: "12 mai", nights: 2 }
     },
     {
       id: 5,
@@ -65,7 +66,7 @@ const TRIP = {
       coords: [33.8734, -115.9010],
       driveHours: 6,
       driveLabel: "≈ 6h",
-      hotel: { checkin: "12 mai", checkout: "13 mai", nights: 1 },
+      hotel: { city: "Joshua Tree", checkin: "12 mai", checkout: "13 mai", nights: 1 },
       waypoints: [
         { name: "Williams", coords: [35.2494, -112.1901] },
         { name: "Seligman", coords: [35.3256, -112.8757] },
@@ -81,7 +82,7 @@ const TRIP = {
       coords: [34.4208, -119.6982],
       driveHours: 3.75,
       driveLabel: "≈ 3h30-4h",
-      hotel: { checkin: "13 mai", checkout: "15 mai", nights: 2 }
+      hotel: { city: "Santa Barbara", checkin: "13 mai", checkout: "15 mai", nights: 2 }
     },
     {
       id: 7,
@@ -92,7 +93,7 @@ const TRIP = {
       coords: [36.2704, -121.8081],
       driveHours: 3.5,
       driveLabel: "≈ 3h30",
-      hotel: { checkin: "15 mai", checkout: "16 mai", nights: 1 }
+      hotel: { city: "Big Sur", checkin: "15 mai", checkout: "16 mai", nights: 1 }
     },
     {
       id: 8,
@@ -103,18 +104,18 @@ const TRIP = {
       coords: [37.7749, -122.4194],
       driveHours: 3,
       driveLabel: "≈ 3h",
-      hotel: { checkin: "16 mai", checkout: "19 mai", nights: 3 }
+      hotel: { city: "San Francisco", checkin: "16 mai", checkout: "19 mai", nights: 3 }
     },
     {
       id: 9,
       dates: "19-22 mai",
       dayLabel: "J14-17",
       title: "Los Angeles (retour)",
-      desc: "Retour à Los Angeles, fin du roadtrip le 22 au soir.",
+      desc: "Retour à Los Angeles, fin du roadtrip le 22 au soir (vol à 20h55).",
       coords: [34.0522, -118.2437],
       driveHours: 5.5,
       driveLabel: "≈ 5h30",
-      hotel: { checkin: "19 mai", checkout: "22 mai", nights: 3 }
+      hotel: { city: "Los Angeles", checkin: "19 mai", checkout: "22 mai", nights: 3 }
     }
   ]
 };
