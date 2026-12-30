@@ -131,16 +131,22 @@ const TRIP = {
       dayLabel: "J8-9",
       title: "Santa Barbara",
       desc: "Pause californienne en bord de mer : plage, boutiques, restaurants et randonnée.",
-      coords: [34.4208, -119.6982],
-      driveHours: 3.75,
-      driveLabel: "≈ 3h30-4h",
+      coords: [34.418322306321, -119.671333115395],
+      driveHours: 4.3667,
+      driveLabel: "≈ 4h20",
       hotel: {
         city: "Santa Barbara",
         checkin: "13 mai",
         checkout: "15 mai",
         nights: 2,
         name: "Pacific Crest Hotel",
-        price: { amount: 1066, currency: "EUR" }
+        address: "433 Corona Del Mar Drive, East Beach, Santa Barbara, CA 93103, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=34.418322306321%2C-119.671333115395&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/pacific-crest-santa-barbara.fr.html",
+        urlLabel: "Booking.com",
+        booked: true,
+        paid: true,
+        price: { amount: 694.88, currency: "EUR" }
       }
     },
     {

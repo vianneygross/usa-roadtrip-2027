@@ -49,7 +49,11 @@
         } else {
           lines.push("💰 Prix à renseigner");
         }
-        if (step.hotel.booked) lines.push("✅ Réservation confirmée");
+        if (step.hotel.paid) {
+          lines.push("✅ Déjà payé");
+        } else if (step.hotel.booked) {
+          lines.push("✅ Réservation confirmée");
+        }
         if (step.hotel.url) lines.push(`↳ Lien : ${step.hotel.url}`);
         if (step.hotel.mapsUrl) lines.push(`↳ Itinéraire : ${step.hotel.mapsUrl}`);
         if (step.hotel.price) {

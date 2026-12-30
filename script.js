@@ -95,6 +95,7 @@
     const price = hotel.price
       ? formatPrice(hotel.price.amount, hotel.price.currency)
       : "Prix à renseigner";
+    const reservationStatus = hotel.paid ? "Payé" : hotel.booked ? "Réservé" : "";
     const actions = [];
     if (hotel.url) {
       const label = hotel.urlLabel || "Site de l'hôtel";
@@ -111,7 +112,7 @@
             <h3 class="hotel-name">${hotel.name || hotel.city}</h3>
             <p class="hotel-dates">${hotel.checkin} → ${hotel.checkout} · ${nights}</p>
           </div>
-          ${hotel.booked ? `<span class="hotel-booked">Réservé</span>` : ""}
+          ${reservationStatus ? `<span class="hotel-booked">${reservationStatus}</span>` : ""}
         </div>
         ${hotel.address ? `<p class="hotel-address">📍 ${hotel.address}</p>` : ""}
         <div class="hotel-price">
