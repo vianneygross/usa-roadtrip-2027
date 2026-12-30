@@ -149,6 +149,13 @@
     const totalLabel = Object.entries(totals)
       .map(([currency, amount]) => formatPrice(amount, currency))
       .join(" + ");
+    const totalEur = (totals.EUR || 0) + (totals.USD || 0) / TRIP.currencyConversion.usdPerEur;
+    const perPersonEur = totalEur / TRIP.travelers;
+    const rateLabel = new Intl.NumberFormat("fr-FR", {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4
+    }).format(TRIP.currencyConversion.usdPerEur);
+    const totalTitle = missingPrices.length ? "Sous-total estimé en euros" : "Total estimé en euros";
     const missingLabel = missingPrices.length
       ? `<p class="budget-missing">À renseigner : ${missingPrices.join(", ")}</p>`
       : "";
@@ -156,7 +163,13 @@
     return `
       <section class="budget-summary" aria-label="Budget des hébergements">
         <h2>Budget hébergements</h2>
-        <p>Tarifs renseignés : <strong>${totalLabel}</strong></p>
+        <p class="budget-source">Sous-totaux : <strong>${totalLabel}</strong></p>
+        <div class="budget-total">
+          <span>${totalTitle}</span>
+          <strong>${formatPrice(totalEur, "EUR")}</strong>
+        </div>
+        <p class="budget-per-person">Par personne (÷ ${TRIP.travelers}) <strong>${formatPrice(perPersonEur, "EUR")}</strong></p>
+        <p class="budget-rate">Taux ${TRIP.currencyConversion.source} du ${TRIP.currencyConversion.date} : 1 € = ${rateLabel} $US</p>
         ${missingLabel}
       </section>
     `;

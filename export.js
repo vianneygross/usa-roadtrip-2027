@@ -72,7 +72,16 @@
     const hotelTotalLabel = Object.entries(hotelTotals)
       .map(([currency, amount]) => formatPrice(amount, currency))
       .join(" + ");
-    lines.push(`💰 Budget hébergements (tarifs renseignés) : ${hotelTotalLabel}`);
+    const totalEur = (hotelTotals.EUR || 0) + (hotelTotals.USD || 0) / TRIP.currencyConversion.usdPerEur;
+    const perPersonEur = totalEur / TRIP.travelers;
+    const rateLabel = new Intl.NumberFormat("fr-FR", {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4
+    }).format(TRIP.currencyConversion.usdPerEur);
+    lines.push(`💰 Sous-totaux en devises d'origine : ${hotelTotalLabel}`);
+    lines.push(`💶 Total estimé en euros : ${formatPrice(totalEur, "EUR")}`);
+    lines.push(`👤 Par personne (÷ ${TRIP.travelers}) : ${formatPrice(perPersonEur, "EUR")}`);
+    lines.push(`↳ Taux ${TRIP.currencyConversion.source} du ${TRIP.currencyConversion.date} : 1 € = ${rateLabel} $US`);
     if (hotelsWithoutPrice.length) {
       lines.push(`↳ Tarifs à renseigner : ${hotelsWithoutPrice.join(", ")}`);
     }

@@ -5,6 +5,12 @@ const TRIP = {
   subtitle: "6 → 22 mai 2027 · 17 jours",
   totalDays: 17,
   returnFlight: "22 mai à 20h55 depuis Los Angeles",
+  travelers: 4,
+  currencyConversion: {
+    usdPerEur: 1.0597,
+    source: "BCE",
+    date: "30/12/2026"
+  },
   steps: [
     {
       id: 1,
@@ -65,7 +71,6 @@ const TRIP = {
         checkout: "10 mai",
         nights: 1,
         name: "The View Hotel",
-        booked: true,
         price: { amount: 701.30, currency: "USD" },
         url: "https://monumentvalleyview.com/"
       },

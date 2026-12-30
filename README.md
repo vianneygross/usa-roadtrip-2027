@@ -6,7 +6,7 @@ Carte interactive statique (HTML/CSS/JS, aucune dépendance de build) pour visua
 
 - Carte plein écran (Leaflet + tuiles Esri, gratuit, sans clé API)
 - Tracé du vrai itinéraire routier via [OSRM](https://project-osrm.org/) (service de démo public, gratuit)
-- Tiroir dépliable en bas avec la timeline des étapes, les hébergements et le récapitulatif des prix par devise
+- Tiroir dépliable en bas avec la timeline des étapes, les hébergements et le budget hôtelier converti en euros, avec estimation par personne
 - 100% statique, hébergeable n'importe où (GitHub Pages, Netlify, Vercel...)
 
 ## Fichiers

@@ -453,6 +453,47 @@ body {
   font-size: 0.82rem;
 }
 
+.budget-summary .budget-source {
+  font-size: 0.75rem;
+}
+
+.budget-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.budget-total strong {
+  color: var(--accent-2);
+  font-size: 1.05rem;
+}
+
+.budget-summary .budget-per-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 8px;
+  color: var(--text);
+}
+
+.budget-summary .budget-per-person strong {
+  font-size: 0.92rem;
+}
+
+.budget-summary .budget-rate {
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
 .budget-summary strong {
   color: var(--text);
 }
