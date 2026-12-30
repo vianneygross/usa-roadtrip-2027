@@ -105,16 +105,20 @@ const TRIP = {
       dayLabel: "J7",
       title: "Joshua Tree National Park",
       desc: "Étape pour couper la route vers Santa Barbara, via la mythique Route 66 : Williams, Seligman, Kingman.",
-      coords: [33.8734, -115.9010],
-      driveHours: 6,
-      driveLabel: "≈ 6h",
+      coords: [34.135331946488, -116.325777096826],
+      driveHours: 7.1833,
+      driveLabel: "≈ 7h10",
       hotel: {
         city: "Joshua Tree",
         checkin: "12 mai",
         checkout: "13 mai",
         nights: 1,
-        name: "High Desert Motel",
-        price: { amount: 132, currency: "EUR" }
+        name: "High Desert Motel Joshua Tree National Park",
+        address: "61310 Twenty Nine Palms Highway, Joshua Tree, CA 92252, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=34.135331946488%2C-116.325777096826&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/high-desert-motel-joshua-tree-national-park.fr.html",
+        urlLabel: "Booking.com",
+        price: { amount: 140.46, currency: "USD" }
       },
       waypoints: [
         { name: "Williams", coords: [35.2494, -112.1901] },
