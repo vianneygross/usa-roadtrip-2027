@@ -120,6 +120,7 @@
           ${reservationStatus ? `<span class="hotel-booked">${reservationStatus}</span>` : ""}
         </div>
         ${hotel.address ? `<p class="hotel-address">📍 ${hotel.address}</p>` : ""}
+        ${hotel.parking ? `<p class="hotel-parking">🅿️ Parking : ${hotel.parking}</p>` : ""}
         <div class="hotel-price">
           <span>Prix total du séjour</span>
           <strong>${price}</strong>
