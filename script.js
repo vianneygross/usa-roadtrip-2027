@@ -18,7 +18,7 @@
   // --- Map init ---
   const map = L.map("map", { scrollWheelZoom: true, attributionControl: false }).setView([37, -116], 5);
 
-  L.control.attribution({ position: "topright" }).addTo(map);
+  L.control.attribution({ position: "bottomright" }).addTo(map);
 
   const darkMapAttribution = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community";
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
