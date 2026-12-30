@@ -152,7 +152,7 @@ body {
 
 /* --- Mobile : tiroir des étapes en bas, dépliable --- */
 .timeline-drawer {
-  position: fixed;
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
@@ -172,7 +172,7 @@ body {
 }
 
 .timeline-drawer.expanded {
-  max-height: min(64vh, 560px);
+  max-height: 45vh;
 }
 
 /* --- Desktop : sidebar fixe à gauche, toujours visible --- */

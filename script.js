@@ -254,13 +254,25 @@
   const drawer = document.getElementById("timeline-drawer");
   const drawerToggle = document.getElementById("drawer-toggle");
 
+  function fitMobileDrawer() {
+    if (isDesktop()) {
+      drawer.style.maxHeight = "";
+      return;
+    }
+
+    const availableHeight = Math.max(62, drawer.parentElement.clientHeight - 76);
+    drawer.style.maxHeight = `${Math.min(window.innerHeight * 0.45, availableHeight)}px`;
+  }
+
   function openDrawer() {
     drawer.classList.add("expanded");
+    fitMobileDrawer();
     drawerToggle.setAttribute("aria-expanded", "true");
   }
 
   function closeDrawer() {
     drawer.classList.remove("expanded");
+    drawer.style.maxHeight = "";
     drawerToggle.setAttribute("aria-expanded", "false");
   }
 
@@ -270,6 +282,10 @@
     } else {
       openDrawer();
     }
+  });
+
+  window.addEventListener("resize", () => {
+    if (drawer.classList.contains("expanded")) fitMobileDrawer();
   });
 
   // Ferme le tiroir si on clique ailleurs (ex: sur la carte)
