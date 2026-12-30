@@ -180,16 +180,18 @@ const TRIP = {
       dayLabel: "J11-13",
       title: "San Francisco",
       desc: "Golden Gate, quartiers emblématiques, baie de SF.",
-      coords: [37.7749, -122.4194],
-      driveHours: 3,
-      driveLabel: "≈ 3h",
+      coords: [37.797425257879, -122.407796933506],
+      driveHours: 2.3833,
+      driveLabel: "≈ 2h25",
       hotel: {
         city: "San Francisco",
         checkin: "16 mai",
         checkout: "19 mai",
         nights: 3,
-        name: "Club Quarters Hotel",
-        price: { amount: 1061, currency: "EUR" }
+        name: "Royal Pacific Motor Inn",
+        address: "661 Broadway Street, Quartier chinois, San Francisco, CA 94133, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=37.797425257879%2C-122.407796933506&travelmode=driving",
+        price: { amount: 844.14, currency: "USD" }
       }
     },
     {
