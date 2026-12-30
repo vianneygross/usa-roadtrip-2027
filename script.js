@@ -220,7 +220,7 @@
   });
 
   timelineEl.innerHTML = html;
-  timelineEl.insertAdjacentHTML("beforeend", budgetSummary());
+  timelineEl.insertAdjacentHTML("afterbegin", budgetSummary());
 
   const cards = Array.from(timelineEl.querySelectorAll(".step-card"));
   timelineEl.querySelectorAll(".hotel-action").forEach((link) => {
