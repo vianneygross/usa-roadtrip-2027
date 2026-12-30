@@ -7,10 +7,21 @@
     return m > 0 ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`;
   }
 
+  function formatPrice(amount, currency) {
+    return new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  }
+
   function buildPlanText() {
     const lines = [];
     const totalDrive = steps.reduce((sum, s) => sum + (s.driveHours || 0), 0);
     const totalNights = steps.reduce((sum, s) => sum + (s.hotel ? s.hotel.nights : 0), 0);
+    const hotelTotals = {};
+    const hotelsWithoutPrice = [];
 
     lines.push(`🇺🇸 ${TRIP.title.toUpperCase()}`);
     lines.push(TRIP.subtitle);
@@ -30,7 +41,25 @@
       }
       if (step.hotel) {
         const n = step.hotel.nights;
-        lines.push(`🏨 ${step.hotel.city} : nuits du ${step.hotel.checkin} au ${step.hotel.checkout} (${n} nuit${n > 1 ? "s" : ""})`);
+        const details = [
+          step.hotel.name,
+          step.hotel.price
+            ? `${formatPrice(step.hotel.price.amount, step.hotel.price.currency)} total séjour`
+            : "prix à renseigner",
+          step.hotel.booked ? "réservation confirmée" : "",
+        ].filter(Boolean);
+        const reservation = details.length ? ` · ${details.join(" · ")}` : "";
+        lines.push(`🏨 ${step.hotel.city} : nuits du ${step.hotel.checkin} au ${step.hotel.checkout} (${n} nuit${n > 1 ? "s" : ""})${reservation}`);
+        if (step.hotel.address) lines.push(`↳ Adresse : ${step.hotel.address}`);
+        if (step.hotel.url) lines.push(`↳ ${step.hotel.url}`);
+        if (step.hotel.mapsUrl) lines.push(`↳ Itinéraire : ${step.hotel.mapsUrl}`);
+        if (step.hotel.phone) lines.push(`↳ Téléphone : ${step.hotel.phone} (tel:${step.hotel.phone.replace(/[^\d+]/g, "")})`);
+        if (step.hotel.price) {
+          const { amount, currency } = step.hotel.price;
+          hotelTotals[currency] = (hotelTotals[currency] || 0) + amount;
+        } else {
+          hotelsWithoutPrice.push(step.hotel.name || step.hotel.city);
+        }
       }
       lines.push("");
     });
@@ -38,6 +67,13 @@
     lines.push("— RÉCAP —");
     lines.push(`🚗 Route totale : ≈ ${formatHours(totalDrive)} (hors pauses et visites)`);
     lines.push(`🏨 ${totalNights} nuits d'hôtel : ${steps.filter((s) => s.hotel).map((s) => `${s.hotel.city} ${s.hotel.nights}`).join(" · ")}`);
+    const hotelTotalLabel = Object.entries(hotelTotals)
+      .map(([currency, amount]) => formatPrice(amount, currency))
+      .join(" + ");
+    lines.push(`💰 Budget hébergements (tarifs renseignés) : ${hotelTotalLabel}`);
+    if (hotelsWithoutPrice.length) {
+      lines.push(`↳ Tarifs à renseigner : ${hotelsWithoutPrice.join(", ")}`);
+    }
 
     return lines.join("\n");
   }

@@ -92,7 +92,73 @@
     if (!step.hotel) return "";
     const n = step.hotel.nights;
     const nightsText = n === 1 ? "1 nuit" : `${n} nuits`;
-    return `🏨 Nuits du ${step.hotel.checkin} au ${step.hotel.checkout} (${nightsText})`;
+    const details = [
+      step.hotel.name,
+      step.hotel.address || "",
+      step.hotel.price
+        ? `${formatPrice(step.hotel.price.amount, step.hotel.price.currency)} total séjour`
+        : "Prix à renseigner",
+      step.hotel.booked ? "Réservation confirmée" : "",
+    ].filter(Boolean);
+    const reservation = details.length ? ` · ${details.join(" · ")}` : "";
+    return `🏨 Nuits du ${step.hotel.checkin} au ${step.hotel.checkout} (${nightsText})${reservation}`;
+  }
+
+  function formatPrice(amount, currency) {
+    return new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      maximumFractionDigits: 2
+    }).format(amount);
+  }
+
+  function hotelLink(step) {
+    if (!step.hotel?.url) return "";
+    const label = step.hotel.urlLabel || "Site de l'hôtel";
+    return `<a class="hotel-link" href="${step.hotel.url}" target="_blank" rel="noopener noreferrer">🔗 ${label}</a>`;
+  }
+
+  function hotelActions(step) {
+    if (!step.hotel) return "";
+    const actions = [];
+    if (step.hotel.mapsUrl) {
+      actions.push(`<a class="hotel-action" href="${step.hotel.mapsUrl}" target="_blank" rel="noopener noreferrer">📍 Itinéraire</a>`);
+    }
+    if (step.hotel.phone) {
+      const phoneLink = step.hotel.phone.replace(/[^\d+]/g, "");
+      actions.push(`<a class="hotel-action" href="tel:${phoneLink}" aria-label="Appeler le ${step.hotel.phone}">📞 Appeler ${step.hotel.phone}</a>`);
+    }
+    return actions.length ? `<div class="hotel-actions">${actions.join("")}</div>` : "";
+  }
+
+  function budgetSummary() {
+    const totals = {};
+    const missingPrices = [];
+    steps.forEach((step) => {
+      if (!step.hotel) return;
+      if (!step.hotel.price) {
+        missingPrices.push(step.hotel.name || step.hotel.city);
+        return;
+      }
+      const { amount, currency } = step.hotel.price;
+      totals[currency] = (totals[currency] || 0) + amount;
+    });
+
+    const totalLabel = Object.entries(totals)
+      .map(([currency, amount]) => formatPrice(amount, currency))
+      .join(" + ");
+    const missingLabel = missingPrices.length
+      ? `<p class="budget-missing">À renseigner : ${missingPrices.join(", ")}</p>`
+      : "";
+
+    return `
+      <section class="budget-summary" aria-label="Budget des hébergements">
+        <h2>Budget hébergements</h2>
+        <p>Tarifs renseignés : <strong>${totalLabel}</strong></p>
+        ${missingLabel}
+      </section>
+    `;
   }
 
   steps.forEach((step, idx) => {
@@ -103,6 +169,8 @@
       <div class="popup-desc">${step.desc}</div>
       ${step.driveLabel ? `<div class="popup-desc" style="margin-top:6px;">🚗 ${step.driveLabel} depuis l'étape précédente</div>` : ""}
       ${step.hotel ? `<div class="popup-desc" style="margin-top:4px;">${hotelLabel(step)}</div>` : ""}
+      ${hotelLink(step) ? `<div class="popup-desc" style="margin-top:4px;">${hotelLink(step)}</div>` : ""}
+      ${hotelActions(step)}
     `);
     markers.push(marker);
     latlngsForBounds.push(step.coords);
@@ -142,14 +210,18 @@
           </div>
         </div>
         <p class="step-desc">${step.desc}</p>
-        ${step.hotel ? `<p class="step-hotel">${hotelLabel(step)}</p>` : ""}
+        ${step.hotel ? `<p class="step-hotel">${hotelLabel(step)} ${hotelLink(step)}</p>${hotelActions(step)}` : ""}
       </div>
     `;
   });
 
   timelineEl.innerHTML = html;
+  timelineEl.insertAdjacentHTML("beforeend", budgetSummary());
 
   const cards = Array.from(timelineEl.querySelectorAll(".step-card"));
+  timelineEl.querySelectorAll(".hotel-link, .hotel-action").forEach((link) => {
+    link.addEventListener("click", (event) => event.stopPropagation());
+  });
 
   cards.forEach((card) => {
     card.addEventListener("click", () => {

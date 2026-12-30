@@ -12,10 +12,22 @@ const TRIP = {
       dayLabel: "J1",
       title: "Los Angeles",
       desc: "Arrivée & repos à Santa Monica. Point de départ du roadtrip.",
-      coords: [34.0089, -118.4965],
+      coords: [33.93523953107, -118.344459570173],
       driveHours: null,
       driveLabel: "Arrivée",
-      hotel: { city: "Los Angeles", checkin: "6 mai", checkout: "7 mai", nights: 1 }
+      hotel: {
+        city: "Los Angeles",
+        checkin: "6 mai",
+        checkout: "7 mai",
+        nights: 1,
+        name: "The Atlas Inn & Suites LAX",
+        address: "11025 South Prairie Avenue, Inglewood, CA 90303, États-Unis",
+        phone: "+1 310-412-7100",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.93523953107%2C-118.344459570173&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/american-inn-amp-suites-lax-inglewood.fr.html",
+        urlLabel: "Booking.com",
+        price: { amount: 214.71, currency: "USD" }
+      }
     },
     {
       id: 2,
@@ -23,10 +35,21 @@ const TRIP = {
       dayLabel: "J2-3",
       title: "Las Vegas + Valley of Fire",
       desc: "Valley of Fire State Park (roches rouges) et soirée à Las Vegas. Journée de repos le 8.",
-      coords: [36.1699, -115.1398],
-      driveHours: 4,
-      driveLabel: "≈ 4h",
-      hotel: { city: "Las Vegas", checkin: "7 mai", checkout: "9 mai", nights: 2 }
+      coords: [36.111936553434, -115.17211859821],
+      driveHours: 5.15,
+      driveLabel: "≈ 5h10",
+      hotel: {
+        city: "Las Vegas",
+        checkin: "7 mai",
+        checkout: "9 mai",
+        nights: 2,
+        name: "Paris Las Vegas Hotel & Casino",
+        address: "3655 Las Vegas Boulevard South, Las Vegas, NV 89109, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=36.111936553434%2C-115.17211859821&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/harrah-s-paris.fr.html",
+        urlLabel: "Booking.com",
+        price: { amount: 766.13, currency: "USD" }
+      }
     },
     {
       id: 3,
@@ -37,7 +60,16 @@ const TRIP = {
       coords: [36.9980, -110.0980],
       driveHours: 6.5,
       driveLabel: "≈ 4h30 jusqu'à Page, puis ≈ 2h jusqu'à Monument Valley",
-      hotel: { city: "Monument Valley", checkin: "9 mai", checkout: "10 mai", nights: 1 },
+      hotel: {
+        city: "Monument Valley",
+        checkin: "9 mai",
+        checkout: "10 mai",
+        nights: 1,
+        name: "The View Hotel",
+        booked: true,
+        price: { amount: 701.30, currency: "USD" },
+        url: "https://monumentvalleyview.com/"
+      },
       waypoints: [
         {
           name: "Page, AZ",
@@ -52,10 +84,19 @@ const TRIP = {
       dayLabel: "J5-6",
       title: "Grand Canyon",
       desc: "Découverte du South Rim du Grand Canyon (2 nuits pour profiter du lever/coucher de soleil et des rim trails).",
-      coords: [36.0544, -112.1401],
-      driveHours: 2.5,
-      driveLabel: "≈ 2h30",
-      hotel: { city: "Grand Canyon", checkin: "10 mai", checkout: "12 mai", nights: 2 }
+      coords: [35.9713359, -112.1283071],
+      driveHours: 4.1167,
+      driveLabel: "≈ 4h05",
+      hotel: {
+        city: "Tusayan",
+        checkin: "10 mai",
+        checkout: "12 mai",
+        nights: 2,
+        name: "Grand Canyon Hotel & Suites",
+        address: "226 Highway 64, Tusayan, AZ 86023, États-Unis",
+        price: { amount: 865, currency: "EUR" },
+        url: "https://www.grandcanyonhotelandsuites.com/"
+      }
     },
     {
       id: 5,
@@ -66,7 +107,14 @@ const TRIP = {
       coords: [33.8734, -115.9010],
       driveHours: 6,
       driveLabel: "≈ 6h",
-      hotel: { city: "Joshua Tree", checkin: "12 mai", checkout: "13 mai", nights: 1 },
+      hotel: {
+        city: "Joshua Tree",
+        checkin: "12 mai",
+        checkout: "13 mai",
+        nights: 1,
+        name: "High Desert Motel",
+        price: { amount: 132, currency: "EUR" }
+      },
       waypoints: [
         { name: "Williams", coords: [35.2494, -112.1901] },
         { name: "Seligman", coords: [35.3256, -112.8757] },
@@ -82,7 +130,14 @@ const TRIP = {
       coords: [34.4208, -119.6982],
       driveHours: 3.75,
       driveLabel: "≈ 3h30-4h",
-      hotel: { city: "Santa Barbara", checkin: "13 mai", checkout: "15 mai", nights: 2 }
+      hotel: {
+        city: "Santa Barbara",
+        checkin: "13 mai",
+        checkout: "15 mai",
+        nights: 2,
+        name: "Pacific Crest Hotel",
+        price: { amount: 1066, currency: "EUR" }
+      }
     },
     {
       id: 7,
@@ -93,7 +148,14 @@ const TRIP = {
       coords: [36.2704, -121.8081],
       driveHours: 3.5,
       driveLabel: "≈ 3h30",
-      hotel: { city: "Big Sur", checkin: "15 mai", checkout: "16 mai", nights: 1 }
+      hotel: {
+        city: "Big Sur",
+        checkin: "15 mai",
+        checkout: "16 mai",
+        nights: 1,
+        name: "Bide-A-Wee Inn and Cottages",
+        price: { amount: 367, currency: "EUR" }
+      }
     },
     {
       id: 8,
@@ -104,7 +166,14 @@ const TRIP = {
       coords: [37.7749, -122.4194],
       driveHours: 3,
       driveLabel: "≈ 3h",
-      hotel: { city: "San Francisco", checkin: "16 mai", checkout: "19 mai", nights: 3 }
+      hotel: {
+        city: "San Francisco",
+        checkin: "16 mai",
+        checkout: "19 mai",
+        nights: 3,
+        name: "Club Quarters Hotel",
+        price: { amount: 1061, currency: "EUR" }
+      }
     },
     {
       id: 9,
@@ -115,7 +184,14 @@ const TRIP = {
       coords: [34.0522, -118.2437],
       driveHours: 5.5,
       driveLabel: "≈ 5h30",
-      hotel: { city: "Los Angeles", checkin: "19 mai", checkout: "22 mai", nights: 3 }
+      hotel: {
+        city: "Los Angeles",
+        checkin: "19 mai",
+        checkout: "22 mai",
+        nights: 3,
+        name: "Modern Boutique Entire Home",
+        price: { amount: 463, currency: "EUR" }
+      }
     }
   ]
 };
