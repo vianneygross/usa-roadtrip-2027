@@ -153,19 +153,26 @@ const TRIP = {
       id: 7,
       dates: "15 mai",
       dayLabel: "J10",
-      title: "Big Sur",
-      desc: "Côte spectaculaire le long de la Highway 1.",
-      coords: [36.2704, -121.8081],
-      driveHours: 3.5,
-      driveLabel: "≈ 3h30",
+      title: "Big Sur → Seaside",
+      desc: "Côte spectaculaire le long de la Highway 1, nuit à Seaside près de Monterey.",
+      coords: [36.605321651607, -121.832903484736],
+      driveHours: 5.3333,
+      driveLabel: "≈ 5h20 via Highway 1",
       hotel: {
-        city: "Big Sur",
+        city: "Seaside",
         checkin: "15 mai",
         checkout: "16 mai",
         nights: 1,
-        name: "Bide-A-Wee Inn and Cottages",
-        price: { amount: 367, currency: "EUR" }
-      }
+        name: "Family Friendly Home",
+        address: "1361 Darwin Street, Seaside, CA 93955, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=36.605321651607%2C-121.832903484736&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/family-friendly-home-sleeps-6-and-babies.fr.html",
+        urlLabel: "Booking.com",
+        price: { amount: 310.78, currency: "USD" }
+      },
+      waypoints: [
+        { name: "Highway 1 (Big Sur)", desc: "Route côtière", coords: [36.2704, -121.8081] }
+      ]
     },
     {
       id: 8,
