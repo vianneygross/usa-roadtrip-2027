@@ -20,9 +20,14 @@
 
   L.control.attribution({ position: "topright" }).addTo(map);
 
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  const darkMapAttribution = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community";
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19,
-    attribution: "Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap"
+    attribution: darkMapAttribution
+  }).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19,
+    attribution: darkMapAttribution
   }).addTo(map);
 
   const markers = [];
@@ -254,19 +259,8 @@
   const drawer = document.getElementById("timeline-drawer");
   const drawerToggle = document.getElementById("drawer-toggle");
 
-  function fitMobileDrawer() {
-    if (isDesktop()) {
-      drawer.style.maxHeight = "";
-      return;
-    }
-
-    const availableHeight = Math.max(62, drawer.parentElement.clientHeight - 76);
-    drawer.style.maxHeight = `${Math.min(window.innerHeight * 0.45, availableHeight)}px`;
-  }
-
   function openDrawer() {
     drawer.classList.add("expanded");
-    fitMobileDrawer();
     drawerToggle.setAttribute("aria-expanded", "true");
   }
 
@@ -282,10 +276,6 @@
     } else {
       openDrawer();
     }
-  });
-
-  window.addEventListener("resize", () => {
-    if (drawer.classList.contains("expanded")) fitMobileDrawer();
   });
 
   // Ferme le tiroir si on clique ailleurs (ex: sur la carte)
