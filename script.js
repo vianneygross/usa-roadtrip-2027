@@ -88,7 +88,7 @@
 
   drawRoadRoute();
 
-  function hotelCard(step, isPopup = false) {
+  function hotelCard(step) {
     if (!step.hotel) return "";
     const hotel = step.hotel;
     const nights = `${hotel.nights} nuit${hotel.nights === 1 ? "" : "s"}`;
@@ -106,7 +106,7 @@
     }
 
     return `
-      <section class="hotel-details${isPopup ? " hotel-details--popup" : ""}">
+      <section class="hotel-details">
         <div class="hotel-heading">
           <div class="hotel-heading-copy">
             <h3 class="hotel-name">${hotel.name || hotel.city}</h3>
@@ -177,21 +177,13 @@
 
   steps.forEach((step, idx) => {
     const marker = L.marker(step.coords, { icon: numberedIcon(idx + 1) }).addTo(map);
-    marker.bindPopup(`
-      <div class="popup-date">${step.dates}</div>
-      <div class="popup-title">${step.title}</div>
-      <div class="popup-desc">${step.desc}</div>
-      ${step.driveLabel ? `<div class="popup-desc" style="margin-top:6px;">🚗 ${step.driveLabel} depuis l'étape précédente</div>` : ""}
-      ${hotelCard(step, true)}
-    `);
     markers.push(marker);
     latlngsForBounds.push(step.coords);
 
     // Arrêts intermédiaires (petits points), si présents
     if (step.waypoints) {
       step.waypoints.forEach((wp) => {
-        const wm = L.marker(wp.coords, { icon: waypointIcon() }).addTo(map);
-        wm.bindPopup(`<div class="popup-title">${wp.name}</div><div class="popup-desc">${wp.desc || "Arrêt Route 66"}</div>`);
+        L.marker(wp.coords, { icon: waypointIcon() }).addTo(map);
         latlngsForBounds.push(wp.coords);
       });
     }
@@ -241,7 +233,6 @@
       cards.forEach((c) => c.classList.remove("active"));
       card.classList.add("active");
       map.flyTo(steps[idx].coords, 8, { duration: 0.8 });
-      markers[idx].openPopup();
       if (!isDesktop()) closeDrawer();
     });
   });
