@@ -200,16 +200,18 @@ const TRIP = {
       dayLabel: "J14-17",
       title: "Los Angeles (retour)",
       desc: "Retour à Los Angeles, fin du roadtrip le 22 au soir (vol à 20h55).",
-      coords: [34.0522, -118.2437],
-      driveHours: 5.5,
-      driveLabel: "≈ 5h30",
+      coords: [33.989711675788, -118.432573992029],
+      driveHours: 7.1,
+      driveLabel: "≈ 7h05",
       hotel: {
         city: "Los Angeles",
         checkin: "19 mai",
         checkout: "22 mai",
         nights: 3,
-        name: "Modern Boutique Entire Home",
-        price: { amount: 463, currency: "EUR" }
+        name: "Maison de vacances",
+        address: "4341 Beethoven Street, Los Angeles, CA 90066, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.989711675788%2C-118.432573992029&travelmode=driving",
+        price: { amount: 868.42, currency: "USD" }
       }
     }
   ]
