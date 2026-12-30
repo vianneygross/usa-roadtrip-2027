@@ -250,14 +250,31 @@
       if (e.originalEvent) e.originalEvent.stopPropagation();
       cards.forEach((c) => c.classList.remove("active"));
       cards[idx].classList.add("active");
-      if (!isDesktop()) openDrawer();
-      requestAnimationFrame(() => cards[idx].scrollIntoView({ behavior: "smooth", block: "center" }));
+      if (isDesktop()) {
+        cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (drawer.classList.contains("expanded")) {
+        centerCardInTimeline(cards[idx]);
+      } else {
+        drawer.addEventListener("transitionend", () => centerCardInTimeline(cards[idx]), { once: true });
+        openDrawer();
+      }
     });
   });
 
   // --- Tiroir dépliable (footer) ---
   const drawer = document.getElementById("timeline-drawer");
   const drawerToggle = document.getElementById("drawer-toggle");
+
+  function centerCardInTimeline(card) {
+    const timelineBounds = timelineEl.getBoundingClientRect();
+    const cardBounds = card.getBoundingClientRect();
+    const targetTop =
+      timelineEl.scrollTop +
+      cardBounds.top -
+      timelineBounds.top -
+      (timelineEl.clientHeight - cardBounds.height) / 2;
+    timelineEl.scrollTo({ top: targetTop, behavior: "smooth" });
+  }
 
   function openDrawer() {
     drawer.classList.add("expanded");
