@@ -62,7 +62,7 @@ const TRIP = {
       dayLabel: "J4",
       title: "Antelope Canyon → Monument Valley",
       desc: "Visite d'Antelope Canyon vers midi (créneau à réserver), arrêt à Horseshoe Bend, puis route vers Monument Valley.",
-      coords: [36.9980, -110.0980],
+      coords: [36.9818118, -110.1121155],
       driveHours: 6.5,
       driveLabel: "≈ 4h30 jusqu'à Page, puis ≈ 2h jusqu'à Monument Valley",
       hotel: {
@@ -71,6 +71,8 @@ const TRIP = {
         checkout: "10 mai",
         nights: 1,
         name: "The View Hotel",
+        address: "Indian Rte 42, Oljato-Monument Valley, UT 84536, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=36.9818118%2C-110.1121155&travelmode=driving",
         price: { amount: 701.30, currency: "USD" },
         url: "https://monumentvalleyview.com/"
       },
@@ -98,6 +100,7 @@ const TRIP = {
         nights: 2,
         name: "Grand Canyon Hotel & Suites",
         address: "226 Highway 64, Tusayan, AZ 86023, États-Unis",
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=35.9713359%2C-112.1283071&travelmode=driving",
         price: { amount: 921.72, currency: "USD" },
         url: "https://www.booking.com/hotel/us/holiday-inn-express-grand-canyon.fr.html",
         urlLabel: "Booking.com"
@@ -196,6 +199,8 @@ const TRIP = {
         name: "Royal Pacific Motor Inn",
         address: "661 Broadway Street, Quartier chinois, San Francisco, CA 94133, États-Unis",
         mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=37.797425257879%2C-122.407796933506&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/royal-pacific-motor-inn.fr.html",
+        urlLabel: "Booking.com",
         price: { amount: 844.14, currency: "USD" }
       }
     },
@@ -216,6 +221,8 @@ const TRIP = {
         name: "Maison de vacances",
         address: "4341 Beethoven Street, Los Angeles, CA 90066, États-Unis",
         mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.989711675788%2C-118.432573992029&travelmode=driving",
+        url: "https://www.booking.com/hotel/us/casa-de-la-playa-los-angeles.fr.html",
+        urlLabel: "Booking.com",
         price: { amount: 868.42, currency: "USD" }
       }
     }
