@@ -94,8 +94,9 @@ const TRIP = {
         nights: 2,
         name: "Grand Canyon Hotel & Suites",
         address: "226 Highway 64, Tusayan, AZ 86023, États-Unis",
-        price: { amount: 865, currency: "EUR" },
-        url: "https://www.grandcanyonhotelandsuites.com/"
+        price: { amount: 921.72, currency: "USD" },
+        url: "https://www.booking.com/hotel/us/holiday-inn-express-grand-canyon.fr.html",
+        urlLabel: "Booking.com"
       }
     },
     {
