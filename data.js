@@ -22,7 +22,6 @@ const TRIP = {
         nights: 1,
         name: "The Atlas Inn & Suites LAX",
         address: "11025 South Prairie Avenue, Inglewood, CA 90303, États-Unis",
-        phone: "+1 310-412-7100",
         mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=33.93523953107%2C-118.344459570173&travelmode=driving",
         url: "https://www.booking.com/hotel/us/american-inn-amp-suites-lax-inglewood.fr.html",
         urlLabel: "Booking.com",
