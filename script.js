@@ -243,10 +243,10 @@
   markers.forEach((marker, idx) => {
     marker.on("click", (e) => {
       if (e.originalEvent) e.originalEvent.stopPropagation();
-      if (!isDesktop()) return;
       cards.forEach((c) => c.classList.remove("active"));
       cards[idx].classList.add("active");
-      cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!isDesktop()) openDrawer();
+      requestAnimationFrame(() => cards[idx].scrollIntoView({ behavior: "smooth", block: "center" }));
     });
   });
 
