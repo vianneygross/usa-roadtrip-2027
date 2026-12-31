@@ -195,7 +195,7 @@ const TRIP = {
       dayLabel: "J11-13",
       title: "San Francisco",
       desc: "Golden Gate, quartiers emblématiques, baie de SF.",
-      coords: [37.797425257879, -122.407796933506],
+      coords: [37.7336708, -122.4434874],
       driveHours: 2.3833,
       driveLabel: "≈ 2h25",
       hotel: {
@@ -203,13 +203,13 @@ const TRIP = {
         checkin: "16 mai",
         checkout: "19 mai",
         nights: 3,
-        name: "Royal Pacific Motor Inn",
-        address: "661 Broadway Street, Quartier chinois, San Francisco, CA 94133, États-Unis",
+        name: "Airbnb",
+        address: "63 Melrose Avenue, San Francisco, Californie 94131, États-Unis",
         parking: "gratuit",
-        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=37.797425257879%2C-122.407796933506&travelmode=driving",
-        url: "https://www.booking.com/hotel/us/royal-pacific-motor-inn.fr.html",
-        urlLabel: "Booking.com",
-        price: { amount: 844.14, currency: "USD" }
+        mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=37.7336708%2C-122.4434874&travelmode=driving",
+        url: "https://www.airbnb.fr/rooms/656784926356865918",
+        urlLabel: "Airbnb",
+        price: { amount: 853.52, currency: "EUR" }
       }
     },
     {
