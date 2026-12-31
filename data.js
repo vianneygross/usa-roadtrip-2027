@@ -196,8 +196,8 @@ const TRIP = {
       title: "San Francisco",
       desc: "Golden Gate, quartiers emblématiques, baie de SF.",
       coords: [37.7336708, -122.4434874],
-      driveHours: 2.3833,
-      driveLabel: "≈ 2h25",
+      driveHours: 2.2812,
+      driveLabel: "≈ 2h15",
       hotel: {
         city: "San Francisco",
         checkin: "16 mai",
@@ -219,8 +219,8 @@ const TRIP = {
       title: "Los Angeles (retour)",
       desc: "Retour à Los Angeles, fin du roadtrip le 22 au soir (vol à 20h55).",
       coords: [33.989711675788, -118.432573992029],
-      driveHours: 7.1,
-      driveLabel: "≈ 7h05",
+      driveHours: 7.2003,
+      driveLabel: "≈ 7h10",
       hotel: {
         city: "Los Angeles",
         checkin: "19 mai",
