@@ -1,4 +1,4 @@
-// Données de l'itinéraire — Roadtrip Côte Ouest USA, 6 au 23 mai 2027
+// Données de l'itinéraire — Roadtrip Côte Ouest USA, 6 au 22 mai 2027
 // driveHours = temps de route estimé depuis l'étape précédente (en heures, hors pauses)
 const TRIP = {
   title: "Roadtrip Côte Ouest USA",
@@ -17,7 +17,7 @@ const TRIP = {
       dates: "6 mai",
       dayLabel: "J1",
       title: "Los Angeles",
-      desc: "Arrivée & repos à Santa Monica. Point de départ du roadtrip.",
+      desc: "Arrivée à LAX à 13h45, repos près de l'aéroport (Inglewood). Point de départ du roadtrip.",
       coords: [33.93523953107, -118.344459570173],
       driveHours: null,
       driveLabel: "Arrivée",
@@ -40,7 +40,7 @@ const TRIP = {
       dates: "7-8 mai",
       dayLabel: "J2-3",
       title: "Las Vegas + Valley of Fire",
-      desc: "Valley of Fire State Park (roches rouges) et soirée à Las Vegas. Journée de repos le 8.",
+      desc: "7 mai : route vers Las Vegas (partir avant 7h, trafic du vendredi). 8 mai : Valley of Fire en demi-journée, puis repos et soirée sur le Strip.",
       coords: [36.111936553434, -115.17211859821],
       driveHours: 5.15,
       driveLabel: "≈ 5h10",
@@ -63,10 +63,10 @@ const TRIP = {
       dates: "9 mai",
       dayLabel: "J4",
       title: "Antelope Canyon → Monument Valley",
-      desc: "Visite d'Antelope Canyon vers midi (créneau à réserver), arrêt à Horseshoe Bend, puis route vers Monument Valley.",
+      desc: "Départ de Vegas à 6h15. Visite de Lower Antelope Canyon à 12h00 (Ken's Tours, heure d'Arizona, enregistrement 11h30), puis Horseshoe Bend et route vers Monument Valley (+1h de décalage horaire). Nuit au cœur du parc.",
       coords: [36.9818118, -110.1121155],
-      driveHours: 6.5,
-      driveLabel: "≈ 4h30 jusqu'à Page, puis ≈ 2h jusqu'à Monument Valley",
+      driveHours: 6.75,
+      driveLabel: "≈ 4h30 jusqu'à Page, puis ≈ 2h15 jusqu'à Monument Valley",
       hotel: {
         city: "Monument Valley",
         checkin: "9 mai",
@@ -115,10 +115,10 @@ const TRIP = {
       dates: "12 mai",
       dayLabel: "J7",
       title: "Joshua Tree National Park",
-      desc: "Étape pour couper la route vers Santa Barbara, via la mythique Route 66 : Williams, Seligman, Kingman.",
+      desc: "Départ à 7h du Grand Canyon. Route 66 : Williams, Seligman, Kingman. Longue journée (~9h avec les arrêts).",
       coords: [34.135331946488, -116.325777096826],
       driveHours: 7.1833,
-      driveLabel: "≈ 7h10",
+      driveLabel: "≈ 7h10 hors arrêts",
       hotel: {
         city: "Joshua Tree",
         checkin: "12 mai",
